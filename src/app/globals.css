@@ -1,0 +1,695 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-gold: #c5a880;
+  --color-gold-light: #dfc59f;
+  --color-gold-dark: #a3865c;
+  --color-gold-muted: #8a6f45;
+
+  --color-luxury-black: #080807;
+  --color-luxury-charcoal: #121210;
+  --color-luxury-brown: #2c2015;
+  --color-luxury-dark-brown: #1a1309;
+
+  --color-luxury-cream: #fbf9f4;
+  --color-luxury-bg-light: #f6f3eb;
+  --color-luxury-parchment: #f0ead8;
+  
+  --font-serif: var(--font-cormorant), Georgia, serif;
+  --font-sans: var(--font-outfit), system-ui, sans-serif;
+}
+
+:root {
+  --font-serif: var(--font-cormorant), Georgia, serif;
+  --font-sans: var(--font-outfit), system-ui, sans-serif;
+
+  /* Gold Palette */
+  --color-gold: #c5a880;
+  --color-gold-light: #dfc59f;
+  --color-gold-dark: #a3865c;
+  --color-gold-muted: #8a6f45;
+
+  /* Dark Luxury Palette */
+  --color-luxury-black: #080807;
+  --color-luxury-charcoal: #121210;
+  --color-luxury-brown: #2c2015;
+  --color-luxury-dark-brown: #1a1309;
+
+  /* Light Palette */
+  --color-luxury-cream: #fbf9f4;
+  --color-luxury-bg-light: #f6f3eb;
+  --color-luxury-parchment: #f0ead8;
+  
+  /* Bootstrap Overrides */
+  --bs-primary: #c5a880;
+  --bs-primary-rgb: 197, 168, 128;
+  --bs-body-bg: var(--background);
+  --bs-body-color: var(--foreground);
+  --bs-font-sans-serif: var(--font-sans);
+  
+  /* Animations */
+  --animate-fade-in: fade-in 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  --animate-slide-up: slide-up 1.1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  --animate-slide-in-left: slide-in-left 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  --animate-slide-in-right: slide-in-right 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  --animate-gold-shimmer: gold-shimmer 3s ease infinite;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-pulse-gold: pulse-gold 2s ease-in-out infinite;
+  --animate-scale-in: scale-in 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  --animate-spin-slow: spin-slow 20s linear infinite;
+}
+
+/* ============================================
+   KEYFRAME ANIMATIONS
+   ============================================ */
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slide-up {
+  from { transform: translateY(40px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes slide-in-left {
+  from { transform: translateX(-40px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes slide-in-right {
+  from { transform: translateX(40px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes gold-shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+@keyframes pulse-gold {
+  0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(197, 168, 128, 0.4); }
+  50% { opacity: 0.85; box-shadow: 0 0 0 12px rgba(197, 168, 128, 0); }
+}
+
+@keyframes scale-in {
+  from { transform: scale(0.92); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes count-up {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes border-glow {
+  0%, 100% { border-color: rgba(197, 168, 128, 0.2); }
+  50% { border-color: rgba(197, 168, 128, 0.6); }
+}
+
+/* ============================================
+   CSS VARIABLES (Light / Dark Mode)
+   ============================================ */
+
+:root {
+  --background: #fbf9f4;
+  --foreground: #1c1a17;
+  --card-bg: rgba(251, 249, 244, 0.85);
+  --card-border: rgba(197, 168, 128, 0.2);
+  --muted: rgba(28, 26, 23, 0.55);
+  --surface: #f6f3eb;
+}
+
+.dark {
+  --background: #080807;
+  --foreground: #fbf9f4;
+  --card-bg: rgba(18, 18, 16, 0.75);
+  --card-border: rgba(197, 168, 128, 0.15);
+  --muted: rgba(251, 249, 244, 0.55);
+  --surface: #121210;
+}
+
+/* ============================================
+   BASE STYLES
+   ============================================ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-outfit), system-ui, sans-serif;
+  transition: background-color 0.4s ease, color 0.4s ease;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ============================================
+   GLASSMORPHISM STYLES
+   ============================================ */
+
+.glass {
+  background: var(--card-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--card-border);
+}
+
+.glass-premium {
+  background: linear-gradient(135deg, rgba(197, 168, 128, 0.08) 0%, rgba(8, 8, 7, 0.65) 100%);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(197, 168, 128, 0.2);
+}
+
+.glass-card {
+  background: var(--card-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--card-border);
+  transition: border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.glass-card:hover {
+  border-color: rgba(197, 168, 128, 0.45);
+  transform: translateY(-4px);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15), 0 0 0 1px rgba(197, 168, 128, 0.1);
+}
+
+/* ============================================
+   GOLD TEXT EFFECTS
+   ============================================ */
+
+.shimmer-text {
+  background: linear-gradient(90deg, #a3865c 0%, #dfc59f 40%, #c5a880 60%, #a3865c 100%);
+  background-size: 200% auto;
+  color: transparent;
+  background-clip: text;
+  -webkit-background-clip: text;
+  animation: gold-shimmer 4s linear infinite;
+}
+
+.gold-text {
+  background: linear-gradient(135deg, #c5a880 0%, #dfc59f 50%, #a3865c 100%);
+  color: transparent;
+  background-clip: text;
+  -webkit-background-clip: text;
+}
+
+/* ============================================
+   BUTTON SYSTEM
+   ============================================ */
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.9rem 2rem;
+  background-color: #c5a880;
+  color: #080807;
+  font-family: var(--font-outfit), system-ui, sans-serif;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border-radius: 2px;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-primary::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, transparent 40%, rgba(255,255,255,0.15) 100%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.btn-primary:hover {
+  background-color: #dfc59f;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(197, 168, 128, 0.35);
+}
+
+.btn-primary:hover::after {
+  opacity: 1;
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.9rem 2rem;
+  background: transparent;
+  color: #c5a880;
+  font-family: var(--font-outfit), system-ui, sans-serif;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border-radius: 2px;
+  border: 1px solid rgba(197, 168, 128, 0.4);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-outline:hover {
+  border-color: #c5a880;
+  background-color: rgba(197, 168, 128, 0.1);
+  transform: translateY(-2px);
+}
+
+/* ============================================
+   FORM STYLES
+   ============================================ */
+
+.form-input {
+  width: 100%;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  color: var(--foreground);
+  padding: 0.85rem 1rem;
+  font-family: var(--font-outfit), system-ui, sans-serif;
+  font-size: 0.875rem;
+  border-radius: 2px;
+  outline: none;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  backdrop-filter: blur(8px);
+}
+
+.form-input:focus {
+  border-color: rgba(197, 168, 128, 0.6);
+  box-shadow: 0 0 0 3px rgba(197, 168, 128, 0.1);
+}
+
+.form-input::placeholder {
+  color: var(--muted);
+}
+
+.form-label {
+  display: block;
+  font-family: var(--font-outfit), system-ui, sans-serif;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 0.5rem;
+}
+
+.form-error {
+  font-size: 0.75rem;
+  color: #ef4444;
+  margin-top: 0.35rem;
+}
+
+/* ============================================
+   SECTION LAYOUT
+   ============================================ */
+
+.section-padding {
+  padding: 3rem 0;
+}
+
+@media (min-width: 768px) {
+  .section-padding {
+    padding: 5rem 0;
+  }
+}
+
+@media (min-width: 1024px) {
+  .section-padding {
+    padding: 7rem 0;
+  }
+}
+
+.container-max {
+  max-width: 80rem;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+}
+
+@media (min-width: 1024px) {
+  .container-max {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
+
+/* ============================================
+   STATUS BADGES
+   ============================================ */
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0.75rem;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border-radius: 9999px;
+  white-space: nowrap;
+}
+
+.badge-new       { background: rgba(59, 130, 246, 0.1); color: #60a5fa; border: 1px solid rgba(59, 130, 246, 0.25); }
+.badge-review    { background: rgba(245, 158, 11, 0.1); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.25); }
+.badge-answered  { background: rgba(34, 197, 94, 0.1); color: #4ade80; border: 1px solid rgba(34, 197, 94, 0.25); }
+.badge-closed    { background: rgba(107, 114, 128, 0.1); color: #9ca3af; border: 1px solid rgba(107, 114, 128, 0.25); }
+.badge-pending   { background: rgba(245, 158, 11, 0.1); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.25); }
+.badge-approved  { background: rgba(34, 197, 94, 0.1); color: #4ade80; border: 1px solid rgba(34, 197, 94, 0.25); }
+.badge-rejected  { background: rgba(239, 68, 68, 0.1); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.25); }
+.badge-urgent    { background: rgba(239, 68, 68, 0.1); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.25); }
+.badge-high      { background: rgba(245, 158, 11, 0.1); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.25); }
+.badge-medium    { background: rgba(59, 130, 246, 0.1); color: #60a5fa; border: 1px solid rgba(59, 130, 246, 0.25); }
+.badge-low       { background: rgba(107, 114, 128, 0.1); color: #9ca3af; border: 1px solid rgba(107, 114, 128, 0.25); }
+
+/* ============================================
+   RTL HELPERS
+   ============================================ */
+
+[dir="rtl"] .rtl-flip {
+  transform: scaleX(-1);
+}
+
+[dir="rtl"] .ltr-only {
+  display: none;
+}
+
+[dir="ltr"] .rtl-only {
+  display: none;
+}
+
+/* ============================================
+   CUSTOM SCROLLBAR
+   ============================================ */
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--background);
+}
+::-webkit-scrollbar-thumb {
+  background: #a3865c;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #c5a880;
+}
+
+/* ============================================
+   TABLE STYLES
+   ============================================ */
+
+.premium-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-outfit), system-ui, sans-serif;
+  font-size: 0.8rem;
+}
+
+.premium-table th {
+  text-align: start;
+  padding: 0.85rem 1rem;
+  color: #c5a880;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border-bottom: 1px solid rgba(197, 168, 128, 0.15);
+}
+
+.premium-table td {
+  padding: 1rem;
+  border-bottom: 1px solid var(--card-border);
+  vertical-align: middle;
+}
+
+.premium-table tr:hover td {
+  background: rgba(197, 168, 128, 0.04);
+}
+
+/* ============================================
+   DECORATIVE ELEMENTS
+   ============================================ */
+
+.gold-divider {
+  width: 4rem;
+  height: 2px;
+  background: linear-gradient(90deg, #c5a880, transparent);
+  margin: 1rem 0;
+}
+
+[dir="rtl"] .gold-divider {
+  background: linear-gradient(270deg, #c5a880, transparent);
+}
+
+.gold-border-glow {
+  animation: border-glow 3s ease-in-out infinite;
+}
+
+/* ============================================
+   PRINT STYLES (for PDF export)
+   ============================================ */
+
+@media print {
+  .no-print { display: none !important; }
+  body { background: white !important; color: black !important; }
+  .glass, .glass-card, .glass-premium {
+    background: white !important;
+    backdrop-filter: none !important;
+    border: 1px solid #ddd !important;
+  }
+}
+
+/* ============================================
+   BOOTSTRAP CUSTOM UTILITIES
+   ============================================ */
+
+.bg-luxury-black { background-color: var(--color-luxury-black) !important; }
+.bg-luxury-charcoal { background-color: var(--color-luxury-charcoal) !important; }
+.bg-luxury-cream { background-color: var(--color-luxury-cream) !important; }
+.bg-luxury-bg-light { background-color: var(--color-luxury-bg-light) !important; }
+.text-luxury-cream { color: var(--color-luxury-cream) !important; }
+.text-luxury-black { color: var(--color-luxury-black) !important; }
+.text-gold { color: var(--color-gold) !important; }
+.border-gold-muted { border-color: var(--color-gold-muted) !important; }
+
+.btn-outline-gold {
+  color: var(--color-gold);
+  border-color: var(--color-gold);
+  background-color: transparent;
+  transition: all 0.3s ease;
+}
+
+.btn-outline-gold:hover {
+  color: var(--color-luxury-black);
+  background-color: var(--color-gold);
+  border-color: var(--color-gold);
+}
+
+.nav-link-custom {
+  position: relative;
+  transition: color 0.3s ease;
+}
+
+.nav-link-custom::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 0;
+  height: 2px;
+  background-color: var(--color-gold);
+  transition: width 0.3s ease;
+}
+
+.nav-link-custom:hover::after {
+  width: 100%;
+}
+
+.nav-link-custom:hover {
+  color: var(--color-gold) !important;
+}
+
+/* ============================================
+   GLOBAL TRANSITIONS — Apply to everything
+   ============================================ */
+
+*,
+*::before,
+*::after {
+  transition-property: background-color, border-color, color, fill, stroke;
+  transition-duration: 400ms;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Exclude elements that should keep their own transitions */
+a, button, input, textarea, select {
+  transition-property: background-color, border-color, color, fill, stroke, opacity, box-shadow, transform;
+  transition-duration: 300ms;
+}
+
+/* ============================================
+   DARK MODE — COMPREHENSIVE OVERRIDES
+   ============================================ */
+
+/* Base body and html in dark mode */
+html.dark,
+html.dark body,
+.dark {
+  color-scheme: dark;
+}
+
+/* Override background for ALL sections/containers */
+.dark section,
+.dark main,
+.dark article,
+.dark aside,
+.dark div:not([class*="gold"]):not([class*="emerald"]):not([class*="red"]):not([class*="blue"]):not([class*="amber"]) {
+  /* Inherits color from --background on body */
+}
+
+/* Dark mode glass effects */
+.dark .glass {
+  background: rgba(18, 18, 16, 0.80) !important;
+  border-color: rgba(197, 168, 128, 0.12) !important;
+}
+
+.dark .glass-card {
+  background: rgba(18, 18, 16, 0.70) !important;
+  border-color: rgba(197, 168, 128, 0.12) !important;
+}
+
+.dark .glass-card:hover {
+  border-color: rgba(197, 168, 128, 0.40) !important;
+}
+
+.dark .glass-premium {
+  background: linear-gradient(135deg, rgba(197, 168, 128, 0.06) 0%, rgba(8, 8, 7, 0.85) 100%) !important;
+}
+
+/* Dark mode Bootstrap section backgrounds */
+.dark .bg-luxury-cream {
+  background-color: var(--color-luxury-charcoal) !important;
+}
+
+.dark .bg-luxury-bg-light {
+  background-color: var(--color-luxury-charcoal) !important;
+}
+
+/* Dark mode text overrides */
+.dark .text-luxury-black {
+  color: var(--color-luxury-cream) !important;
+}
+
+/* Dark mode Bootstrap cards */
+.dark .card {
+  background-color: var(--color-luxury-charcoal) !important;
+  border-color: rgba(197, 168, 128, 0.15) !important;
+  color: var(--color-luxury-cream) !important;
+}
+
+/* Dark mode Bootstrap offcanvas / modals */
+.dark .offcanvas {
+  background-color: var(--color-luxury-black) !important;
+  color: var(--color-luxury-cream) !important;
+}
+
+/* Dark mode Bootstrap navbar */
+.dark .navbar {
+  background-color: rgba(8, 8, 7, 0.95) !important;
+}
+
+/* Dark mode forms */
+.dark input,
+.dark textarea,
+.dark select {
+  background-color: rgba(18, 18, 16, 0.6) !important;
+  border-color: rgba(197, 168, 128, 0.2) !important;
+  color: var(--color-luxury-cream) !important;
+}
+
+.dark input:focus,
+.dark textarea:focus,
+.dark select:focus {
+  border-color: var(--color-gold) !important;
+  box-shadow: 0 0 0 3px rgba(197, 168, 128, 0.12) !important;
+  background-color: rgba(18, 18, 16, 0.8) !important;
+}
+
+.dark input::placeholder,
+.dark textarea::placeholder {
+  color: rgba(251, 249, 244, 0.35) !important;
+}
+
+.dark select option {
+  background-color: var(--color-luxury-black);
+  color: var(--color-luxury-cream);
+}
+
+/* Dark mode footer */
+.dark footer {
+  background-color: #030302 !important;
+  border-color: rgba(197, 168, 128, 0.15) !important;
+}
+
+/* Dark mode Bootstrap utility classes */
+.dark .border-top,
+.dark .border-bottom,
+.dark .border-start,
+.dark .border-end {
+  border-color: rgba(197, 168, 128, 0.15) !important;
+}
+
+/* Dark mode Bootstrap Tables */
+.dark .premium-table td {
+  border-color: rgba(197, 168, 128, 0.08) !important;
+  color: rgba(251, 249, 244, 0.85) !important;
+}
+
+.dark .premium-table tr:hover td {
+  background: rgba(197, 168, 128, 0.05) !important;
+}
+
+/* Smooth dark mode image fade */
+.dark img {
+  opacity: 0.9;
+}
+
