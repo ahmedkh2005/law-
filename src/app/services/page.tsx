@@ -42,20 +42,20 @@ export default function Services() {
       {/* Grid of all 10 services */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
         {servicesList.map((service) => (
-          <Link href={`/services/${service.slug}`} key={service.slug} className="group" id={`service-link-${service.slug}`}>
+          <Link href={`/services/${service.slug}`} key={service.slug} className="group text-decoration-none" id={`service-link-${service.slug}`}>
             <div className="glass p-8 h-full rounded-sm border border-gold/15 hover:border-gold/50 transition-all duration-500 hover:-translate-y-1.5 flex flex-col justify-between shadow-lg">
               <div>
                 <div className="p-3 bg-gold/5 rounded-sm inline-block mb-6 border border-gold/10 group-hover:bg-gold/10 transition-colors duration-300">
                   {service.icon}
                 </div>
-                <h3 className="font-serif text-2xl font-semibold mb-3 group-hover:text-gold transition-colors duration-300">
+                <h3 className="font-serif text-2xl font-semibold mb-3 text-gold transition-colors duration-300">
                   {t(`services.${service.key}`)}
                 </h3>
                 <p className="font-sans text-xs md:text-sm text-luxury-black/60 dark:text-luxury-cream/60 leading-relaxed">
                   {t(`services.${service.key}.desc`)}
                 </p>
               </div>
-              <div className="flex items-center space-x-1 space-x-reverse text-xs font-semibold text-gold group-hover:underline pt-6">
+              <div className="flex items-center space-x-1 space-x-reverse text-xs font-semibold text-gold pt-6">
                 <span>{lang === "ar" ? "تفاصيل الخدمة والخطوات" : "View Process & FAQ"}</span>
                 <span className="rtl:rotate-180">→</span>
               </div>

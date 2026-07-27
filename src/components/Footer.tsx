@@ -69,43 +69,13 @@ export default function Footer() {
             </ul>
           </Col>
 
-          {/* Firm Pages Links */}
+          {/* About Us Link */}
           <Col lg={3} md={6}>
-            <h4 className="font-serif fs-5 text-gold fw-medium mb-4 position-relative pb-2" style={{ borderBottom: '2px solid rgba(197, 168, 128, 0.5)', display: 'inline-block' }}>
-              {lang === "ar" ? "روابط سريعة" : "Firm Directory"}
-            </h4>
-            <ul className="list-unstyled d-flex flex-column gap-2 small">
-              <li>
-                <Link href="/about" className="text-decoration-none text-luxury-cream text-opacity-75 nav-link-custom">
-                  {t("nav.about")}
-                </Link>
-              </li>
-              <li>
-                <Link href="/lawyers" className="text-decoration-none text-luxury-cream text-opacity-75 nav-link-custom">
-                  {t("nav.lawyers")}
-                </Link>
-              </li>
-              <li>
-                <Link href="/blog" className="text-decoration-none text-luxury-cream text-opacity-75 nav-link-custom">
-                  {t("nav.blog")}
-                </Link>
-              </li>
-              <li>
-                <Link href="/faq" className="text-decoration-none text-luxury-cream text-opacity-75 nav-link-custom">
-                  {t("nav.faq")}
-                </Link>
-              </li>
-              <li>
-                <Link href="/privacy-policy" className="text-decoration-none text-luxury-cream text-opacity-75 nav-link-custom">
-                  {lang === "ar" ? "سياسة الخصوصية" : "Privacy Policy"}
-                </Link>
-              </li>
-              <li>
-                <Link href="/terms" className="text-decoration-none text-luxury-cream text-opacity-75 nav-link-custom">
-                  {lang === "ar" ? "الشروط والأحكام" : "Terms & Conditions"}
-                </Link>
-              </li>
-            </ul>
+            <Link href="/about" className="text-decoration-none">
+              <h4 className="font-serif fs-5 text-gold fw-medium mb-4 position-relative pb-2 hover:opacity-80 transition-opacity" style={{ borderBottom: '2px solid rgba(197, 168, 128, 0.5)', display: 'inline-block' }}>
+                {t("nav.about")}
+              </h4>
+            </Link>
           </Col>
 
           {/* Contacts */}
@@ -118,17 +88,17 @@ export default function Footer() {
                 <MapPin className="text-gold mt-1 flex-shrink-0" size={18} />
                 <span className="opacity-75">
                   {lang === "ar"
-                    ? "برج النخبة المالي، الطابق 45، دبي، الإمارات العربية المتحدة"
-                    : "Elite Financial Tower, Level 45, Dubai, United Arab Emirates"}
+                    ? "غزة، حي الرمال"
+                    : "Gaza, Al-Rimal Neighborhood"}
                 </span>
               </li>
               <li className="d-flex align-items-center gap-2">
                 <Phone className="text-gold flex-shrink-0" size={18} />
-                <span className="opacity-75" dir="ltr">+971 4 555 0192</span>
+                <span className="opacity-75" dir="ltr">+972567684858</span>
               </li>
               <li className="d-flex align-items-center gap-2">
                 <Mail className="text-gold flex-shrink-0" size={18} />
-                <span className="opacity-75">confidential@aldeen-partners.com</span>
+                <span className="opacity-75">ahmedkhaldi557@gmail.com</span>
               </li>
             </ul>
           </Col>

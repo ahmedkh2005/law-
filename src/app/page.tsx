@@ -177,28 +177,6 @@ export default function Home() {
         </Container>
       </section>
 
-      {/* HIGHER END TESTIMONIALS SLIDER SECTION */}
-      <section className="py-5 bg-luxury-cream text-luxury-black">
-        <Container className="py-5 text-center">
-          <h2 className="font-serif fw-medium mb-5 text-3xl md:text-[2.5rem]">
-            {lang === "ar" ? "شهادات شركاء النجاح" : "Client Testimonials"}
-          </h2>
-          <div className="glass p-5 rounded mx-auto position-relative shadow max-w-[800px]" style={{ border: '1px solid rgba(197, 168, 128, 0.2)' }}>
-            <div className="position-absolute text-gold opacity-25 font-serif text-6xl md:text-[5rem]" style={{ top: '-2rem', left: '2rem' }}>“</div>
-            <p className="font-serif fs-4 text-luxury-black opacity-75 fst-italic lh-lg mb-4">
-              {lang === "ar"
-                ? "قادت المحامية فاطمة الخالدي عملية التحكيم الدولي لشركتنا في نزاع تجاري معقد عابر للحدود. كانت خبرتها الاستراتيجية وسرعتها حاسمة في تحقيق فوز ساحق."
-                : "Attorney Fatema AL Khalidy navigated our multi-jurisdictional IP dispute with strategic mastery. Her execution in mediation was absolute, yielding a complete victory."}
-            </p>
-            <div className="font-sans">
-              <div className="font-serif fs-5 text-gold fw-medium">Jean-Louis Dupont</div>
-              <div className="small text-luxury-black opacity-50 mt-1">
-                {lang === "ar" ? "الرئيس التنفيذي للعمليات، يوروتيك المحدودة" : "Chief Operating Officer, EuroTech Ltd"}
-              </div>
-            </div>
-          </div>
-        </Container>
-      </section>
 
 
     </div>

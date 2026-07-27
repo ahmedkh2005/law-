@@ -56,40 +56,38 @@ export default function BookAppointment() {
     setLoading(true);
     setErrorMessage(null);
 
-    // Simulate Network/DB latency
-    setTimeout(async () => {
-      // Prevent double booking check
-      const saved = localDb.saveAppointment({
-        client_name: data.fullName,
-        client_email: data.email,
-        client_phone: data.phone,
-        appointment_date: data.date,
-        appointment_time: data.timeSlot,
-        consultation_type: data.practiceArea,
-        location_type: data.locationType,
-        status: "Pending",
+    try {
+      const response = await fetch("https://formsubmit.co/ajax/ahmedkhaldi557@gmail.com", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Accept": "application/json"
+        },
+        body: JSON.stringify({
+          "الاسم Full Name": data.fullName,
+          "البريد الإلكتروني Email": data.email,
+          "رقم الهاتف Phone": data.phone,
+          "الخدمة المطلوبة Service": data.practiceArea,
+          "التاريخ Date": data.date,
+          "الوقت Time": data.timeSlot,
+          "نوع الاستشارة Consultation Type": data.locationType,
+          _subject: "طلب استشارة قانونية جديد - مكتب فاطمة الخالدي",
+          _template: "table"
+        })
       });
 
-      if (!saved) {
-        setErrorMessage(t("book.error.duplicate"));
-        setLoading(false);
-        return;
+      if (response.ok) {
+        const code = "APT-" + Math.floor(1000 + Math.random() * 9000);
+        setSuccessCode(code);
+        reset();
+      } else {
+        setErrorMessage(lang === "ar" ? "حدث خطأ أثناء الإرسال. الرجاء التأكد من تفعيل بريدك الإلكتروني (FormSubmit)." : "Error sending request. Please ensure email activation.");
       }
-
-      // Dispatch alert to Admin Dashboard
-      const code = "APT-" + Math.floor(1000 + Math.random() * 9000);
-      await sendSystemNotification({
-        clientName: data.fullName,
-        phone: data.phone,
-        subject: `New Appointment: ${data.practiceArea} (${data.locationType})`,
-        date: `${data.date} at ${data.timeSlot}`,
-        type: "appointment",
-      });
-
-      setSuccessCode(code);
+    } catch (error) {
+      setErrorMessage(lang === "ar" ? "تعذر الاتصال بالخادم. تأكد من اتصالك بالإنترنت." : "Network error. Please check your connection.");
+    } finally {
       setLoading(false);
-      reset();
-    }, 1200);
+    }
   };
 
   return (

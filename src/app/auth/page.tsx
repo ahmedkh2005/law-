@@ -12,16 +12,32 @@ export default function AuthPortal() {
   const { lang, t } = useLanguage();
 
   const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
   const [fullName, setFullName] = useState("");
   const [role, setRole] = useState<UserRole>("client");
   const [loading, setLoading] = useState(false);
+  const [errorMsg, setErrorMsg] = useState("");
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
+    setErrorMsg("");
 
     const emailVal = email || `${role}@aldeen-partners.com`;
     const nameVal = fullName || `${role.charAt(0).toUpperCase() + role.slice(1)} Member`;
+
+    if (role === "admin") {
+      if (emailVal !== "ahmedkhaldi557@gmail.com") {
+        setErrorMsg(lang === "ar" ? "هذا الإيميل غير مصرح له بالدخول كمدير" : "Email not authorized for admin access");
+        setLoading(false);
+        return;
+      }
+      if (password !== "Ahmedqp8899####") {
+        setErrorMsg(lang === "ar" ? "كلمة السر غير صحيحة" : "Incorrect password");
+        setLoading(false);
+        return;
+      }
+    }
 
     await login(emailVal, role, nameVal);
     
@@ -52,6 +68,11 @@ export default function AuthPortal() {
 
         {/* Form */}
         <form onSubmit={handleLogin} className="space-y-6 text-sm">
+          {errorMsg && (
+            <div className="p-3 bg-red-500/10 border border-red-500/30 rounded-sm text-red-500 text-xs text-center font-bold">
+              {errorMsg}
+            </div>
+          )}
           {/* Role selector */}
           <div className="space-y-2">
             <label className="text-[10px] uppercase font-bold tracking-wider text-luxury-black/50 dark:text-luxury-cream/50">
@@ -76,23 +97,25 @@ export default function AuthPortal() {
             </div>
           </div>
 
-          {/* Full Name */}
-          <div className="space-y-2">
-            <label className="text-[10px] uppercase font-bold tracking-wider text-luxury-black/50 dark:text-luxury-cream/50">
-              {lang === "ar" ? "الاسم الكامل" : "Display Name"}
-            </label>
-            <div className="relative">
-              <input
-                type="text"
-                placeholder={role === "client" ? "e.g. Sarah Jenkins" : role === "lawyer" ? "e.g. Dr. Tariq Al-Deen" : "Intake Officer"}
-                value={fullName}
-                onChange={(e) => setFullName(e.target.value)}
-                className="w-full px-4 py-3 bg-transparent border border-gold/25 focus:border-gold focus:outline-none rounded-sm text-luxury-black dark:text-luxury-cream text-xs pr-10 pl-4"
-                id="auth-name"
-              />
-              <User className="w-4 h-4 text-gold absolute right-3 top-1/2 -translate-y-1/2 rtl:left-3 rtl:right-auto" />
+          {/* Full Name - Hidden for Admin */}
+          {role !== "admin" && (
+            <div className="space-y-2">
+              <label className="text-[10px] uppercase font-bold tracking-wider text-luxury-black/50 dark:text-luxury-cream/50">
+                {lang === "ar" ? "الاسم الكامل" : "Display Name"}
+              </label>
+              <div className="relative">
+                <input
+                  type="text"
+                  placeholder={role === "client" ? "e.g. Sarah Jenkins" : "e.g. Dr. Tariq Al-Deen"}
+                  value={fullName}
+                  onChange={(e) => setFullName(e.target.value)}
+                  className="w-full px-4 py-3 bg-transparent border border-gold/25 focus:border-gold focus:outline-none rounded-sm text-luxury-black dark:text-luxury-cream text-xs pr-10 pl-4"
+                  id="auth-name"
+                />
+                <User className="w-4 h-4 text-gold absolute right-3 top-1/2 -translate-y-1/2 rtl:left-3 rtl:right-auto" />
+              </div>
             </div>
-          </div>
+          )}
 
           {/* Email */}
           <div className="space-y-2">
@@ -107,6 +130,24 @@ export default function AuthPortal() {
                 onChange={(e) => setEmail(e.target.value)}
                 className="w-full px-4 py-3 bg-transparent border border-gold/25 focus:border-gold focus:outline-none rounded-sm text-luxury-black dark:text-luxury-cream text-xs pr-10 pl-4"
                 id="auth-email"
+              />
+              <User className="w-4 h-4 text-gold absolute right-3 top-1/2 -translate-y-1/2 rtl:left-3 rtl:right-auto" />
+            </div>
+          </div>
+
+          {/* Password (for everyone or just admin, let's show it for all) */}
+          <div className="space-y-2">
+            <label className="text-[10px] uppercase font-bold tracking-wider text-luxury-black/50 dark:text-luxury-cream/50">
+              {lang === "ar" ? "كلمة المرور" : "Password"}
+            </label>
+            <div className="relative">
+              <input
+                type="password"
+                placeholder="••••••••"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                className="w-full px-4 py-3 bg-transparent border border-gold/25 focus:border-gold focus:outline-none rounded-sm text-luxury-black dark:text-luxury-cream text-xs pr-10 pl-4"
+                id="auth-password"
               />
               <Lock className="w-4 h-4 text-gold absolute right-3 top-1/2 -translate-y-1/2 rtl:left-3 rtl:right-auto" />
             </div>

@@ -10,14 +10,36 @@ export default function Contact() {
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
-    setTimeout(() => {
+
+    try {
+      const response = await fetch("https://formsubmit.co/ajax/ahmedkhaldi557@gmail.com", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Accept": "application/json"
+        },
+        body: JSON.stringify({
+          "الاسم Full Name": formData.name,
+          "البريد الإلكتروني Email": formData.email,
+          "رقم الهاتف Phone": formData.phone,
+          "الرسالة Message": formData.message,
+          _subject: "رسالة جديدة من صفحة اتصل بنا - مكتب فاطمة الخالدي",
+          _template: "table"
+        })
+      });
+
+      if (response.ok) {
+        setSubmitted(true);
+        setFormData({ name: "", email: "", phone: "", message: "" });
+      }
+    } catch (error) {
+      console.error(error);
+    } finally {
       setLoading(false);
-      setSubmitted(true);
-      setFormData({ name: "", email: "", phone: "", message: "" });
-    }, 1500);
+    }
   };
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
@@ -52,8 +74,8 @@ export default function Contact() {
                 <div className="font-semibold text-sm">{t("contact.location")}</div>
                 <div className="text-xs text-luxury-black/70 dark:text-luxury-cream/70 mt-1 leading-relaxed">
                   {lang === "ar"
-                    ? "برج النخبة المالي، الطابق 45، مركز دبي المالي العالمي، دبي، الإمارات العربية المتحدة"
-                    : "Elite Financial Tower, Level 45, DIFC District, Dubai, United Arab Emirates"}
+                    ? "غزة، حي الرمال"
+                    : "Gaza, Al-Rimal Neighborhood"}
                 </div>
               </div>
             </div>
@@ -65,8 +87,8 @@ export default function Contact() {
               <div>
                 <div className="font-semibold text-sm">{lang === "ar" ? "الهاتف المباشر" : "Direct Lines"}</div>
                 <div className="text-xs text-luxury-black/70 dark:text-luxury-cream/70 mt-1" dir="ltr">
-                  +971 4 555 0192 <br />
-                  +971 50 123 4567 (WhatsApp)
+                  +972567684858 <br />
+                  +972567684858 (WhatsApp)
                 </div>
               </div>
             </div>
@@ -78,8 +100,7 @@ export default function Contact() {
               <div>
                 <div className="font-semibold text-sm">{lang === "ar" ? "البريد الإلكتروني السري" : "Confidential Emails"}</div>
                 <div className="text-xs text-luxury-black/70 dark:text-luxury-cream/70 mt-1">
-                  confidential@aldeen-partners.com <br />
-                  info@aldeen-lawfirm.com
+                  ahmedkhaldi557@gmail.com
                 </div>
               </div>
             </div>
@@ -107,10 +128,10 @@ export default function Contact() {
             <div className="absolute inset-0 bg-gradient-to-t from-luxury-black/90 to-luxury-black/40 flex flex-col justify-end p-6 text-luxury-cream">
               <h4 className="font-serif text-lg font-medium text-gold mb-1">📍 {lang === "ar" ? "موقع المكتب الرئيسي" : "Main Office Location"}</h4>
               <p className="text-[11px] text-luxury-cream/80 max-w-sm mb-3">
-                {lang === "ar" ? "مركز دبي المالي العالمي، شارع الشيخ زايد، دبي" : "DIFC District, Sheikh Zayed Road, Dubai, UAE"}
+                {lang === "ar" ? "غزة، حي الرمال" : "Gaza, Al-Rimal Neighborhood"}
               </p>
               <a
-                href="https://maps.google.com/?q=Dubai+Financial+Center"
+                href="https://maps.google.com/?q=Gaza+Al-Rimal"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center space-x-1.5 space-x-reverse text-xs text-gold font-bold hover:underline"

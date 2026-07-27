@@ -35,7 +35,6 @@ export default function Navbar() {
     { name: t("nav.home"), path: "/", icon: <Home size={18} /> },
     { name: t("nav.about"), path: "/about", icon: <Info size={18} /> },
     { name: t("nav.services"), path: "/services", icon: <Briefcase size={18} /> },
-    { name: t("nav.lawyers"), path: "/lawyers", icon: <Users size={18} /> },
     { name: t("nav.blog"), path: "/blog", icon: <FileText size={18} /> },
     { name: t("nav.faq"), path: "/faq", icon: <HelpCircle size={18} /> },
     { name: t("nav.contact"), path: "/contact", icon: <PhoneCall size={18} /> },
