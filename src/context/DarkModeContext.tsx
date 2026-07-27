@@ -39,8 +39,7 @@ export const DarkModeProvider: React.FC<{ children: React.ReactNode }> = ({ chil
   useEffect(() => {
     // Read saved preference on mount
     const saved = localStorage.getItem("theme");
-    const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-    const shouldBeDark = saved ? saved === "dark" : prefersDark;
+    const shouldBeDark = saved === "dark"; // Default to light mode unless explicitly saved as dark
 
     setIsDark(shouldBeDark);
     applyTheme(shouldBeDark);
