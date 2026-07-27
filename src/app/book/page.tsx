@@ -17,7 +17,6 @@ const bookingSchema = zod.object({
   date: zod.string().min(1, "Please choose a date"),
   timeSlot: zod.string().min(1, "Please choose a time slot"),
   practiceArea: zod.string().min(1, "Please select a practice area"),
-  locationType: zod.enum(["Online", "Office"]),
 });
 
 type BookingFormInputs = zod.infer<typeof bookingSchema>;
@@ -70,7 +69,6 @@ export default function BookAppointment() {
           "الخدمة المطلوبة Service": data.practiceArea,
           "التاريخ Date": data.date,
           "الوقت Time": data.timeSlot,
-          "نوع الاستشارة Consultation Type": data.locationType,
           _subject: "طلب استشارة قانونية جديد - مكتب فاطمة الخالدي",
           _template: "table"
         })
@@ -249,45 +247,6 @@ export default function BookAppointment() {
               </div>
             </div>
 
-            {/* Location Type / Online vs Office */}
-            <div className="space-y-3">
-              <label className="text-xs uppercase font-bold tracking-wider text-luxury-black/50 dark:text-luxury-cream/50 flex items-center gap-1.5">
-                <MapPin className="w-3.5 h-3.5 text-gold" />
-                <span>{t("book.form.type")}</span>
-              </label>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <label className="flex items-center space-x-3 space-x-reverse p-4 bg-gold/5 border border-gold/20 hover:border-gold/50 rounded-sm cursor-pointer transition-colors duration-300">
-                  <input
-                    type="radio"
-                    value="Online"
-                    {...register("locationType")}
-                    className="accent-gold w-4 h-4"
-                  />
-                  <div>
-                    <div className="font-semibold text-xs text-luxury-black dark:text-luxury-cream">{t("book.form.type.online")}</div>
-                    <div className="text-[10px] text-luxury-black/50 dark:text-luxury-cream/50 mt-0.5">
-                      {lang === "ar" ? "مكالمة فيديو آمنة ومشفرة بالكامل" : "Fully secure end-to-end encrypted call"}
-                    </div>
-                  </div>
-                </label>
-
-                <label className="flex items-center space-x-3 space-x-reverse p-4 bg-gold/5 border border-gold/20 hover:border-gold/50 rounded-sm cursor-pointer transition-colors duration-300">
-                  <input
-                    type="radio"
-                    value="Office"
-                    {...register("locationType")}
-                    className="accent-gold w-4 h-4"
-                  />
-                  <div>
-                    <div className="font-semibold text-xs text-luxury-black dark:text-luxury-cream">{t("book.form.type.office")}</div>
-                    <div className="text-[10px] text-luxury-black/50 dark:text-luxury-cream/50 mt-0.5">
-                      {lang === "ar" ? "اجتماع مغلق في مقر مكاتبنا الرئيسي" : "Conducted in our executive meeting suites"}
-                    </div>
-                  </div>
-                </label>
-              </div>
-              {errors.locationType && <p className="text-xs text-red-500 mt-1">{errors.locationType.message}</p>}
-            </div>
 
             <button
               type="submit"
